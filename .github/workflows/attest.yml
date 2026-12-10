@@ -1,0 +1,41 @@
+name: fingerprint-attest
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  attest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (read-only)
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify chapter events against genre map
+        id: verify
+        run: |
+          set -o pipefail
+          python scripts/attest_events.py | tee attestation.json
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Emit server-side attestation notice
+        if: always()
+        run: |
+          echo "::notice::FP_ATTEST run_id=${{ github.run_id }} commit=${{ github.sha }} server_time=$(date -u +%Y-%m-%dT%H:%M:%SZ) verify_exit=${{ steps.verify.outputs.exit_code }}"
+
+      - name: Upload attestation artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: attestation-${{ github.run_id }}
+          path: attestation.json
