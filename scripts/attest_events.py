@@ -6,11 +6,12 @@
 
 校验项（可断言）：
 1. genre-map 题材→指纹 sha1 单射、schema 正确
-2. 每章 prepare/seal 事件齐全，event_sha1 与事件正文一致
+2. 每章 prepare/seal 事件齐全，逐条重算 event_sha1（不信字段自报）
 3. 事件引用的指纹 sha1 == 该题材注册值（服务端用 genre-map 裁决，不信事件自报）
 4. prepare 早于 seal（用客户端时间，仅参考信号；服务端时间单独记录，见 workflow）
-5. 正文 sha1 存在且格式合法（正文本身不入公开仓库）
+5. 正文 sha1 / C1报告 sha1 / L2报告 sha1 存在且为 40 位 hex（原文不入公开仓库）
 """
+import argparse
 import glob
 import hashlib
 import json
@@ -33,8 +34,25 @@ def event_sha1(path):
     return sha1_bytes(open(path, "rb").read())
 
 
+def canonical_item_sha1(item):
+    """事件条目 sha1：去掉自报 event_sha1 后按稳定序列化重算。"""
+    clone = dict(item)
+    clone.pop("event_sha1", None)
+    raw = json.dumps(clone, sort_keys=True, ensure_ascii=False,
+                     separators=(",", ":")).encode("utf-8")
+    return sha1_bytes(raw)
+
+
+def is_hex40(value):
+    return isinstance(value, str) and len(value) == 40 and all(c in "0123456789abcdef" for c in value)
+
+
 def main():
-    gmap_path = os.path.join(ROOT, "genre-map.json")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=ROOT, help="账本根目录（测试可指向临时目录）")
+    args = ap.parse_args()
+    root = os.path.abspath(args.root)
+    gmap_path = os.path.join(root, "genre-map.json")
     if not os.path.isfile(gmap_path):
         print("FAIL: genre-map.json 缺失")
         return 2
@@ -57,8 +75,8 @@ def main():
         return 2
 
     chapters = []
-    for path in sorted(glob.glob(os.path.join(ROOT, "books", "*", "events", "*.json"))):
-        rel = os.path.relpath(path, ROOT).replace("\\", "/")
+    for path in sorted(glob.glob(os.path.join(root, "books", "*", "events", "*.json"))):
+        rel = os.path.relpath(path, root).replace("\\", "/")
         ev = load_json(path)
         if ev.get("schema") != "fp_chapter_event_v1":
             errs.append("%s schema 不符" % rel)
@@ -72,10 +90,18 @@ def main():
             errs.append("%s 缺 prepare/seal 事件" % rel)
             continue
         for item in ev["events"]:
+            tag = "%s/%s" % (rel, item.get("kind"))
             if not item.get("event_sha1"):
-                errs.append("%s/%s 缺 event_sha1" % (rel, item.get("kind")))
+                errs.append("%s 缺 event_sha1" % tag)
+            elif canonical_item_sha1(item) != item.get("event_sha1"):
+                errs.append("%s event_sha1 重算不符（自报不可信）" % tag)
             if not isinstance(item.get("client_time"), str):
-                errs.append("%s/%s 缺 client_time" % (rel, item.get("kind")))
+                errs.append("%s 缺 client_time" % tag)
+            if not is_hex40(item.get("fingerprint_sha1")):
+                errs.append("%s fingerprint_sha1 非法" % tag)
+            for field in ("binding_sha1", "body_sha1", "c1_report_sha1", "l2_report_sha1"):
+                if field in item and not is_hex40(item[field]):
+                    errs.append("%s %s 非法" % (tag, field))
         prep = next(x for x in ev["events"] if x["kind"] == "prepare")
         seal = next(x for x in ev["events"] if x["kind"] == "seal")
         if prep.get("fingerprint_sha1") != genres[genre]["fingerprint_sha1"]:
