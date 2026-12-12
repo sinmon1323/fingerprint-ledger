@@ -1,0 +1,26 @@
+{
+  "schema": "fp_chapter_event_v1",
+  "book": "天赋叠加",
+  "chapter": "ch003",
+  "genre": "都市高武",
+  "events": [
+    {
+      "kind": "prepare",
+      "client_time": "2026-12-12T14:28:40.054104+08:00",
+      "fingerprint_sha1": "4966e8e09aee7ec3412103274daf644c07ca865d",
+      "binding_sha1": "c31ff49d678ece656d428e3141b9e78d4413ab8b",
+      "event_sha1": "4658983e56cd029c3423ef2096a21e2686612b7a"
+    },
+    {
+      "kind": "seal",
+      "client_time": "2026-12-12T14:43:57.206793+08:00",
+      "fingerprint_sha1": "4966e8e09aee7ec3412103274daf644c07ca865d",
+      "body_sha1": "88327fc709809391b84e50d343ec6421d9e68bff",
+      "binding_sha1": "609a079f914d3c986f93d9067a3b4afd140621e7",
+      "c1_report_sha1": "4846d38c90c85cc84f26fe5362ce3647810cb47a",
+      "l2_report_sha1": "6d2c2f93bf844ac9e8733755891e8162dccb0f33",
+      "event_sha1": "4fabc7d73231461949887447d11dda8124169957"
+    }
+  ],
+  "note": "只存哈希与时间；不含正文、指纹原文、绝对路径"
+}
