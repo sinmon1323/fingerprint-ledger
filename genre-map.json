@@ -3,13 +3,13 @@
   "note": "只存哈希和配方名，不含指纹原文。与本地 天赋叠加/追踪/题材指纹注册表.json 同源，题材→指纹强制单射。",
   "source": {
     "local_registry": "天赋叠加/追踪/题材指纹注册表.json",
-    "local_registry_sha1": "cabd57e4cfc75178e5b5cf2396ebacfbcf32ea65"
+    "local_registry_sha1": "c2a4765446e04c4e9a7f6c2a218b43a52c502381"
   },
   "genres": {
     "都市高武": {
-      "fingerprint_sha1": "5225e79355a63b6b78498e31a0aed9cd7711daae",
+      "fingerprint_sha1": "4966e8e09aee7ec3412103274daf644c07ca865d",
       "fingerprint_name": "作者指纹_都市高武.md",
-      "recipe": "老鹰吃小鸡70% + 会说话的肘子30%",
+      "recipe": "老鹰吃小鸡100%（2026-12-12 单一作者；v2 样本扩充重提指纹）",
       "status": "active"
     }
   }
