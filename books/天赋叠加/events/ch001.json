@@ -6,20 +6,20 @@
   "events": [
     {
       "kind": "prepare",
-      "client_time": "2026-12-13T09:25:09.342382+08:00",
-      "fingerprint_sha1": "4966e8e09aee7ec3412103274daf644c07ca865d",
-      "binding_sha1": "b77c14851363b6b83e714a288a2e20e410ee5594",
-      "event_sha1": "f15a4f93dbca0b982152783115fbccd691c7a497"
+      "client_time": "2026-12-13T12:48:08.657844+08:00",
+      "fingerprint_sha1": "381894bbc6ddd637044466bd24b1d3a04e141852",
+      "binding_sha1": "e4ba4e211c37446f99fb5c3e2ba1620f49b8acc7",
+      "event_sha1": "579b6dc6e9ff6122858aac47ac3f83256bc04f22"
     },
     {
       "kind": "seal",
-      "client_time": "2026-12-13T09:25:25.484717+08:00",
-      "fingerprint_sha1": "4966e8e09aee7ec3412103274daf644c07ca865d",
-      "body_sha1": "77e48a7d0f39b190ac339e581d788919a69d52c5",
-      "binding_sha1": "d53830e73b9a2c639409c8ed9ac66977453e5a04",
-      "c1_report_sha1": "bc4d7522bb26fa981c836957d579bed2f67e22f0",
-      "l2_report_sha1": "d30bce962fd843dcb0397573defdd44987120892",
-      "event_sha1": "1039a1b4dc295f5d9f484b9798af22907374562d"
+      "client_time": "2026-12-13T12:49:05.853821+08:00",
+      "fingerprint_sha1": "381894bbc6ddd637044466bd24b1d3a04e141852",
+      "body_sha1": "c43187fae79386ccbfc890a74cea03609d59e419",
+      "binding_sha1": "ebe8db01d4268b66c3293c107fdf17b092545c46",
+      "c1_report_sha1": "5afffa21030424ae117d7cf4c48b71ebf15f79e9",
+      "l2_report_sha1": "6c5b3fca06a94d9418ad95f16f7dd0afe5a9f816",
+      "event_sha1": "16fc0cc9f2ccbc6e079634d0e1d7a5f0b48d3ef5"
     }
   ],
   "note": "只存哈希与时间；不含正文、指纹原文、绝对路径"
