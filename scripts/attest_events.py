@@ -1,8 +1,14 @@
 # -*- coding: utf-8 -*-
-"""GitHub Actions 服务端事件校验器（L3 attestation）。
+"""仓库内只读事件校验器，由 GitHub Actions 在服务端执行（L3 attestation）。
 
-只读校验 books/<书名>/events/*.json + genre-map.json，输出结构化结果到 stdout，
+只读校验 books/<书名>/events/*.json + 同仓 genre-map.json，输出结构化结果到 stdout，
 由 workflow 写成 artifact。本脚本不写回仓库（受保护分支不需要 GITHUB_TOKEN 写权限）。
+
+能力边界：event_sha1 是无密钥自洽哈希，只防误改/朴素篡改；能写仓库者可改字段后
+重算哈希。genre-map.json 与事件同处公开仓库，能写仓库者可同时改指纹注册值与事件，
+本脚本无法独立裁决真伪。它证明的是「仓库内事件自洽 + 提交历史」，不证明事件由本机
+闸生成，也不证明文风或本地动笔时刻。外部信任根由 GitHub 提交历史/分支保护提供，
+不由本脚本提供。
 
 校验项（可断言）：
 1. genre-map 题材→指纹 sha1 单射、schema 正确
